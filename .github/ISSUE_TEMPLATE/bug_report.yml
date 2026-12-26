@@ -1,0 +1,26 @@
+name: Bug report
+description: The guardian or outbox did something it should not have.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the proposal, the policy and the verdict/reasons you got.
+      render: js
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime
+      placeholder: "Cloudflare Workers / Node 22 / ..."
+  - type: markdown
+    attributes:
+      value: "Found a **bypass**? Please report it privately via SECURITY.md instead."

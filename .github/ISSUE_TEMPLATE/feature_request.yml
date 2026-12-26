@@ -1,0 +1,16 @@
+name: Check or feature request
+description: Suggest a new deterministic check or outbox capability.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: risk
+    attributes:
+      label: The risk or gap
+      description: What could an agent do today that it should not?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed check
+      description: How a deterministic rule could catch it, with an example proposal.

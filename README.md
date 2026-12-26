@@ -1,8 +1,27 @@
 # cf-policy-guardian-lite
 
-A tiny, deterministic **Policy Guardian** for AI agents running on
-Cloudflare Workers, plus a minimal durable **D1 outbox** pattern.
-MIT licensed, zero dependencies, no build step.
+**A deterministic allow/deny gate between what an LLM agent *proposes* and what it actually *does* — plus a durable D1 outbox, for Cloudflare Workers.**
+
+[![CI](https://github.com/omnilertlab-products/cf-policy-guardian-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/omnilertlab-products/cf-policy-guardian-lite/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-F38020.svg)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+MIT licensed, zero dependencies, no build step — two files you can read in ten minutes.
+
+## Quick start
+
+```sh
+git clone https://github.com/omnilertlab-products/cf-policy-guardian-lite.git
+cd cf-policy-guardian-lite
+node test.mjs          # Node 18+; prints "cf-policy-guardian-lite tests passed"
+```
+
+Then copy `policy_guardian.js` (and `outbox.js` if you want the queue) into
+your Worker and import them — there is nothing to install.
+
+## Usage
 
 The problem it solves: an LLM agent that can send email, publish
 posts, or create checkout links is one prompt injection away from
@@ -67,11 +86,37 @@ audit, and alert on exactly why an action was blocked.
   overwrite the winner's result.
 - Exponential backoff and dead-lettering after `maxAttempts`.
 
+## Why not just a better system prompt?
+
+| | Prompt rules | LLM-as-judge | **Policy Guardian** |
+|---|---|---|---|
+| Same input → same verdict | ❌ | ❌ | ✅ |
+| Can be talked out of a rule by injected text | yes | sometimes | no — rules are code, not prompts |
+| Extra model call / latency / cost | none | yes | none |
+| Machine-readable reasons for audit | ❌ | free text | ✅ |
+| Human-approval routing for spend | manual | manual | ✅ built in |
+
+A guardian does not replace good prompts — it is the last, boring line that
+holds when the prompt does not.
+
 ## Run the tests
 
 ```sh
 node test.mjs
 ```
+
+## Roadmap (ideas, not promises)
+
+- More worked examples (Queues consumer, Durable Object runner)
+- Optional per-recipient rate caps
+- TypeScript type declarations
+
+Have a check you want? [Open an issue](https://github.com/omnilertlab-products/cf-policy-guardian-lite/issues/new/choose).
+
+## Contributing
+
+PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Security bypasses:
+please report privately via [SECURITY.md](SECURITY.md).
 
 ## Want the full system?
 
@@ -85,4 +130,6 @@ Mission Control dashboard, and the full test suite.
 
 **[Get the full Starter Kit on Polar](https://buy.polar.sh/polar_cl_QA0s1sesFnQPglPuXUgeLh0yPQDtsMLrTfv4L1VxzOf)**
 
-Built by [OmniLertLab](https://omnilert.tech). Issues and PRs welcome.
+## License
+
+MIT — see [LICENSE](LICENSE). Built by [OmniLertLab](https://omnilert.tech).
