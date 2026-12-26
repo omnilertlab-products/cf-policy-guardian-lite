@@ -1,0 +1,12 @@
+{
+  "name": "cf-policy-guardian-lite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic Policy Guardian + durable D1 outbox for AI agents on Cloudflare Workers",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:omnilertlab-products/cf-policy-guardian-lite",
+  "homepage": "https://github.com/omnilertlab-products/cf-policy-guardian-lite#readme",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test.mjs" }
+}
